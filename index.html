@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolyom | Yazılım ve Tasarım</title>
+    <meta name="description" content="Kişisel projelerimi ve çalışmalarımı sergilediğim modern portfolyo sitesi.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-blur"></div>
+
+    <nav>
+        <div class="logo">TES</div>
+        <div class="nav-links">
+            <a href="#home">Giriş</a>
+            <a href="#projects">Projeler</a>
+            <a href="#contact">İletişim</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content">
+            <h1 class="reveal-text">Fikirleri <span class="gradient-text">Kodla</span> Gerçeğe Dönüştürüyorum.</h1>
+            <p class="reveal-text-slow">Yaratıcı çözümler ve modern teknolojilerle geliştirdiğim projelerim.</p>
+            <a href="#projects" class="cta-button">Projelerimi Gör</a>
+        </div>
+    </header>
+
+    <main id="projects">
+        <section class="section-header">
+            <h2 class="reveal">Projelerim</h2>
+            <div class="underline"></div>
+        </section>
+
+        <div class="projects-grid">
+            <!-- Portfolyo Kartı: Trafikteki Kurbağa -->
+            <a href="/trafikteki-kurbaga" class="project-card reveal">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <span class="category">Oyun / Arcade</span>
+                    <h3>Trafikteki Kurbağa</h3>
+                    <p>Klasik Frogger mekaniklerini modern bir dokunuşla yeniden yorumlayan web tabanlı arcade oyunu.</p>
+                    <div class="card-footer">
+                        <span>İncele</span>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Placeholder for future projects -->
+            <div class="project-card placeholder reveal">
+                <div class="card-content">
+                    <h3>Yakında...</h3>
+                    <p>Yeni ve heyecan verici projeler üzerinde çalışmaya devam ediyorum.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <p>© 2026 Portfolyo. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
