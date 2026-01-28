@@ -1,0 +1,353 @@
+:root {
+    --primary: #ff4757;
+    --secondary: #2f3542;
+    --accent: #1e90ff;
+    --success: #2ed573;
+    --text: #ffffff;
+    --bg-dark: #0a0a0a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: #111;
+}
+
+#gameCanvas {
+    display: block;
+}
+
+/* UI Overlay */
+#ui-overlay {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+}
+
+.action-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+    border-color: white;
+}
+
+.action-btn:active {
+    transform: scale(0.9);
+}
+
+#kill-btn {
+    background: rgba(255, 71, 87, 0.6);
+    border-color: #ff4757;
+}
+
+#report-btn {
+    background: rgba(30, 144, 255, 0.6);
+    border-color: #1e90ff;
+}
+
+#use-btn {
+    background: rgba(46, 213, 115, 0.6);
+    border-color: #2ed573;
+}
+
+#top-info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 800;
+    z-index: 100;
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.meeting-layout {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    width: 95%;
+    max-height: 85vh;
+}
+
+.voting-section {
+    flex: 2;
+    text-align: center;
+}
+
+.chat-section {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#meeting-chat {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-right: 5px;
+}
+
+.chat-msg {
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    max-width: 85%;
+    animation: fadeIn 0.3s ease-out;
+    line-height: 1.4;
+}
+
+.chat-msg.bot {
+    background: rgba(255, 255, 255, 0.1);
+    align-self: flex-start;
+}
+
+.chat-msg.self {
+    background: var(--accent);
+    align-self: flex-end;
+    color: white;
+}
+
+.chat-msg .name {
+    font-weight: 900;
+    font-size: 0.7rem;
+    margin-bottom: 3px;
+    display: block;
+    opacity: 0.6;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+}
+
+#chat-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+    outline: none;
+}
+
+#players-vote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 2rem 0;
+}
+
+.vote-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.vote-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.vote-card.clickable:hover {
+    cursor: pointer;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.vote-card.voted {
+    border-color: var(--success) !important;
+    background: rgba(46, 213, 115, 0.1);
+}
+
+.vote-card.voted-disabled {
+    cursor: default !important;
+    opacity: 0.8;
+}
+
+.vote-card.dead {
+    opacity: 0.3;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.vote-dots {
+    display: block;
+    margin-top: 8px;
+    color: var(--success);
+    font-size: 1.2rem;
+}
+
+.role-overlay {
+    z-index: 2000;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+#reveal-role-name {
+    font-size: 8rem;
+    font-weight: 900;
+    letter-spacing: 20px;
+    text-shadow: 0 0 50px rgba(255, 255, 255, 0.2);
+    animation: revealAnim 3s forwards;
+}
+
+#reveal-role-name.killer {
+    color: var(--primary);
+}
+
+#reveal-role-name.innocent {
+    color: var(--success);
+}
+
+@keyframes revealAnim {
+    0% {
+        transform: scale(4);
+        opacity: 0;
+        filter: blur(20px);
+    }
+
+    15% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    85% {
+        transform: scale(1.1);
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+        filter: blur(10px);
+    }
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+#notification-area {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 500;
+}
+
+.notif {
+    background: rgba(255, 71, 87, 0.9);
+    padding: 12px 25px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    animation: notifAnim 3s forwards;
+}
+
+@keyframes notifAnim {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    15% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    85% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none !important;
+}

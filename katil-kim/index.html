@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katil Kim? | Aramızdaki Hain</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Rol Reveal Efekti -->
+        <div id="role-reveal" class="role-overlay hidden">
+            <h1 id="reveal-role-name"></h1>
+        </div>
+
+        <!-- Üst Panel -->
+        <div id="top-info">
+            <div id="status-text">Oyun Hazırlanıyor...</div>
+        </div>
+
+        <!-- Aksiyon Butonları -->
+        <div id="ui-overlay">
+            <div id="kill-btn" class="action-btn hidden">ÖLDÜR</div>
+            <div id="report-btn" class="action-btn hidden">RAPORLA</div>
+            <div id="use-btn" class="action-btn">KULLAN</div>
+        </div>
+
+        <!-- Oylama Ekranı -->
+        <div id="meeting-modal" class="modal hidden">
+            <div class="modal-content meeting-layout">
+                <div class="voting-section">
+                    <h2>TOPLANTI</h2>
+                    <div id="players-vote-grid"></div>
+                    <button id="skip-vote-btn">PAS GEÇ</button>
+                    <div id="voting-status">Botlar tartışıyor...</div>
+                </div>
+                <div class="chat-section">
+                    <div id="meeting-chat"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Bir şey söyle...">
+                        <button id="send-chat-btn">AT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sonuç Ekranı -->
+        <div id="result-screen" class="modal hidden">
+            <div class="modal-content">
+                <h1 id="winner-text">OYUN BİTTİ</h1>
+                <p id="result-detail"></p>
+                <button onclick="location.reload()">TEKRAR OYNA</button>
+            </div>
+        </div>
+
+        <!-- Bildirimler -->
+        <div id="notification-area"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
